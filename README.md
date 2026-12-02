@@ -10,10 +10,10 @@
 
 从可烧录的正式发行物反查产品和桌面。2026-12-02 核对的最高正式版本为 OpenHarmony 7.0 Release。Hi3516 的两个目标在源码中都归为小型系统（`small`）。[OpenHarmony 上游组织](https://gitcode.com/openharmony) · [发行清单](https://gitcode.com/openharmony/manifest)
 
-- **优先 Linux。** 发布包 `hispark_taurus_Linux_20260829.tar.gz` 内的 `args.gn` 指向产品 `ipcamera_hispark_taurus_linux` 和内核系列 `linux-5.10`。同版产品配置选入轻量 UI、相机示例桌面和进程间通信组件。[Linux 产品配置](https://github.com/openharmony/vendor_hisilicon/blob/5ac371d5eecca08ce3e55c321f7ea1998a9834b2/hispark_taurus_linux/config.json) · [发布方 SHA-256](https://repo.huaweicloud.com/openharmony/os/7.0-Release/hispark_taurus_Linux_20260829.tar.gz.sha256)
+- **优先 Linux。** `hispark_taurus_Linux_20260829.tar.gz` 内的 `args.gn` 指向 `ipcamera_hispark_taurus_linux`。包内内核 `uImage_hispark_taurus_smp` 的镜像头标为 `Linux-5.10.210`；`rootfs_ext4.img` 的 `/system/internal/launcher.hap` 是首版通知列表的候选入口。[Linux 产品配置](https://github.com/openharmony/vendor_hisilicon/blob/5ac371d5eecca08ce3e55c321f7ea1998a9834b2/hispark_taurus_linux/config.json) · [发布方 SHA-256](https://repo.huaweicloud.com/openharmony/os/7.0-Release/hispark_taurus_Linux_20260829.tar.gz.sha256)
 - **其次 LiteOS-A。** 同板另有独立发行包 `hispark_taurus_LiteOS_20260829.tar.gz`，对应产品 `ipcamera_hispark_taurus`。后续用它核对通知接口与界面能否共用。[LiteOS-A 产品配置](https://github.com/openharmony/vendor_hisilicon/blob/5ac371d5eecca08ce3e55c321f7ea1998a9834b2/hispark_taurus/config.json)
 
-第一轮板上验证要核对启动日志和实际运行的桌面，再让一个独立进程发布、更新和撤销同一条通知。宿主机与板端分别记录，便于他人复现。[7.0 发行说明](https://raw.gitcode.com/openharmony/docs/raw/master/zh-cn/release-notes/OpenHarmony-v7.0-release.md) · [发布目录](https://repo.huaweicloud.com/openharmony/os/7.0-Release/) · [3516 烧录文档](https://github.com/openharmony/docs/blob/f0ad1cb3ccba07b0e15e70d33d53c74ed5d1b295/zh-cn/device-dev/quick-start/quickstart-pkg-3516-burn.md) · [桌面构建入口](https://github.com/openharmony/applications_sample_camera/blob/e0ccd1d7670880906ca90f3bf2b90e614e76f03a/launcher/BUILD.gn)
+烧录指南的 Linux 分区 XML 示例使用文件名 `uImage_hi3516dv300_smp`，与这份发行包内的名称有差异。首次上板应先对照实包文件、PCB 修订、存储介质和分区，再以串口启动日志确认正在运行的内核、挂载与桌面。通知功能的第一项联调是让独立发布进程更新、撤销桌面上的同一条通知。[7.0 发行说明](https://raw.gitcode.com/openharmony/docs/raw/8e340b947696b457379c2937c9116b26e4c61e46/zh-cn/release-notes/OpenHarmony-v7.0-release.md) · [发布目录](https://repo.huaweicloud.com/openharmony/os/7.0-Release/) · [3516 烧录文档](https://github.com/openharmony/docs/blob/f0ad1cb3ccba07b0e15e70d33d53c74ed5d1b295/zh-cn/device-dev/quick-start/quickstart-pkg-3516-burn.md) · [桌面构建入口](https://github.com/openharmony/applications_sample_camera/blob/e0ccd1d7670880906ca90f3bf2b90e614e76f03a/launcher/BUILD.gn)
 
 ## 协作
 
